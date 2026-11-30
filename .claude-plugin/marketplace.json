@@ -1,0 +1,21 @@
+{
+  "name": "animate-ui",
+  "description": "The official Animate UI plugins.",
+  "owner": { "name": "Animate UI" },
+  "plugins": [
+    {
+      "name": "animate-ui",
+      "description": "Animate React and Vue components with Animate UI: the CLI codemod for shadcn/ui and shadcn-vue, drop-in primitives for Radix UI, Base UI, React Aria and reka-ui, Motion recipes and tokens, animated icons and motion reviews.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/imskyleen/animate-ui.git",
+        "path": "skills/animate-ui"
+      },
+      "skills": ["./"],
+      "homepage": "https://animate-ui.com/docs/skills",
+      "repository": "https://github.com/imskyleen/animate-ui",
+      "category": "design",
+      "keywords": ["animation", "motion", "react", "vue", "shadcn"]
+    }
+  ]
+}

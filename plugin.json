@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "animate-ui",
+  "version": "2.4.6",
+  "description": "Animate React and Vue components with Animate UI: the CLI codemod for shadcn/ui and shadcn-vue, drop-in primitives for Radix UI, Base UI, React Aria and reka-ui, Motion recipes and tokens, animated icons and motion reviews.",
+  "author": { "name": "Animate UI", "url": "https://animate-ui.com" },
+  "homepage": "https://animate-ui.com/docs/skills",
+  "repository": "https://github.com/imskyleen/animate-ui",
+  "keywords": ["animation", "motion", "react", "vue", "shadcn"]
+}

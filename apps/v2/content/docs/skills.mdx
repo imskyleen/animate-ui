@@ -2,6 +2,7 @@
 title: Skills
 description: Give your AI assistant the knowledge to animate components the Animate UI way.
 releaseDate: '2026-10-18'
+updatedDate: '2026-11-30'
 ---
 
 Skills give AI assistants like Claude Code, Cursor or Codex project-aware knowledge of Animate UI. Once installed, your assistant knows when to run the CLI, when to swap an import, and how to animate a custom component with the same motion as every Animate UI primitive.
@@ -29,6 +30,56 @@ npx skills add imskyleen/animate-ui
 ```
 
 This installs the Animate UI skill in your project. Your AI assistant loads it automatically when you ask it to animate something. Add `-g` to install it for every project. Learn more about skills at [skills.sh](https://skills.sh).
+
+## Plugin
+
+Claude Code and Codex can also install the skill as a plugin, which they keep up to date. It only adds the skill: nothing changes in your project, and no MCP server or registry is set up.
+
+<Tabs items={['Claude Code', 'Codex']}>
+  <Tab value="Claude Code">
+
+```bash
+claude plugin marketplace add imskyleen/animate-ui --sparse .claude-plugin
+claude plugin install animate-ui@animate-ui
+```
+
+In a session, `/plugin marketplace add imskyleen/animate-ui` then `/plugin install animate-ui@animate-ui` do the same. `claude plugin details animate-ui@animate-ui` lists `Skills (1) animate-ui`, and the skill shows up as `/animate-ui:animate-ui`.
+
+To update or remove it:
+
+```bash
+claude plugin marketplace update animate-ui
+claude plugin update animate-ui@animate-ui
+```
+
+```bash
+claude plugin uninstall animate-ui@animate-ui
+claude plugin marketplace remove animate-ui
+```
+
+  </Tab>
+  <Tab value="Codex">
+
+```bash
+codex plugin marketplace add imskyleen/animate-ui --sparse .agents --sparse skills
+codex plugin add animate-ui@animate-ui
+```
+
+`/plugins` in Codex does the same. `codex plugin list` shows `animate-ui@animate-ui` as `installed, enabled`.
+
+To update or remove it:
+
+```bash
+codex plugin marketplace upgrade animate-ui
+```
+
+```bash
+codex plugin remove animate-ui@animate-ui
+codex plugin marketplace remove animate-ui
+```
+
+  </Tab>
+</Tabs>
 
 ## What's Included
 

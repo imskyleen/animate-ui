@@ -20,6 +20,12 @@ if (step === 'agent') {
       `Publish ${pkg.name} with pnpm (pnpm publish, or pnpm release at the root), not ${agent.split('/')[0] || 'npm'}: ` +
         'npm ignores publishConfig.exports and would ship imports pointing at src/.',
     );
+  // Codex caches the plugin by version: an old one never updates.
+  const plugin = JSON.parse(readFileSync('../../plugin.json', 'utf8'));
+  if (pkg.name === '@animate-ui/react' && plugin.version !== pkg.version)
+    fail(
+      `plugin.json is at ${plugin.version}, ${pkg.name} at ${pkg.version}: bump plugin.json too.`,
+    );
 }
 
 if (step === 'dist') {
