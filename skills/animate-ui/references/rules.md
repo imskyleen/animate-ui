@@ -157,6 +157,14 @@ A popup or panel open on the first render (`defaultOpen`, a controlled `open`) p
 
 Moving from an open menu of a menubar to another (hovering, clicking or tapping the next trigger, or the arrow keys), the popover doesn't close and reopen: the next menu takes the previous one's popover over, which moves to its place and resizes on `spring.morph` (critically damped: it starts gently, eases in and never goes past; moving on before it landed, it keeps its speed toward the next menu, as much of it as never takes it past, and turns back at once when sent back), and the content changes. Never bounce a popover that follows the pointer from menu to menu. The content stays where it is on screen while the popover slides over it and clips it: the previous items leave `shift.handoff` (6px) away from where the popover goes while they fade out (`transition.handoffOut`); the next ones come in from 6px that way on `spring.handoff` and fade in behind them (`transition.handoffIn`). From File to Edit, File's items leave to the left and Edit's come from the right; a content riding along with the popover would read the other way round. One popover on screen at every frame, however fast the pointer sweeps the bar, interactive from its first frame. Going back and forth faster than the content settles, each menu's content shows once, never inside another's: what's still leaving goes on from where it is, and a menu coming back takes its items back from where they are and as they show, instead of them coming in again (blinking). The triggers share one highlight, like a menu's items: hovered, focused or with its menu open, a trigger's own background glides from the previous trigger (`spring.highlight`), fades in from nothing and fades out where it is once no trigger is lit. Under reduced motion each menu fades in place. Animate UI's Radix and Base UI menubars do it (internal/menu-handoff.ts; Menu recipe), and their navigation menus change their content the same way inside their viewport or popup, Base UI's popup moving to the next trigger (internal/content-swap.ts).
 
+#### A18. An entrance starts on its first painted frame
+
+An animation made as its element mounts runs on the page's clock: a first open that lays out a long list can paint its first frame after a short fade is over, and the element pops in. Render the hidden state first and switch to the visible one a frame later (`requestAnimationFrame`), or make the animation paused and play it then; every open after the first fades the same. Animate UI's Select and Combobox lists open this way.
+
+#### A19. Reading a value never cancels a running transition
+
+Taking a property out of `transition` (a `transition: none` to read where a value rests) cancels its running transition for good: putting `transition` back doesn't restart it, and the element jumps to the end. Turn off only the transitions that change the value you read, or none when the element doesn't transition it: a button whose width is folding with its sidebar keeps gliding while its background is read.
+
 ## B. Style rules
 
 ### B1. Springs first
@@ -284,6 +292,8 @@ Quality (any miss is a bug):
 - [ ] Warm tooltips show (and the previous one goes) at once
 - [ ] Open from the start, it plays its entrance
 - [ ] A menubar's popover moves to the next menu (one on screen at every frame) instead of closing and reopening, and its triggers share one gliding highlight
+- [ ] An entrance made on mount starts on its first painted frame, so the first open fades like the next ones (A18)
+- [ ] Reading a value turns off only the transitions that change it, never one that's running (A19)
 - [ ] Same exports, props and `data-slot` as the original component
 
 Style (defaults; deviations named in the output):
