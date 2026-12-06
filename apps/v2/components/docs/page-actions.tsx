@@ -14,7 +14,7 @@ import {
 import { DropdownMenu } from '@animate-ui/react/primitives/radix-ui';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { cn } from 'cn';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 
 import { siteUrl } from '@/lib/shared';

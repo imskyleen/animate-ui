@@ -11,6 +11,15 @@ const { rewrite: rewriteSuffix } = rewritePath(
   `${docsContentRoute}{/*path}/content.md`,
 );
 
+// Without a matcher it runs, and is billed, on every request. Client
+// navigations (RSC) never ask for markdown.
+export const config = {
+  matcher: [
+    { source: '/docs', missing: [{ type: 'header', key: 'rsc' }] },
+    { source: '/docs/:path*', missing: [{ type: 'header', key: 'rsc' }] },
+  ],
+};
+
 export default function proxy(request: NextRequest) {
   const result = rewriteSuffix(request.nextUrl.pathname);
   if (result) {

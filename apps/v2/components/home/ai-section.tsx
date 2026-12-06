@@ -28,7 +28,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 
 import { CopyCommand, useHomeFramework } from '@/components/home/hero';

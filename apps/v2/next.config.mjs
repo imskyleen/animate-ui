@@ -1,3 +1,4 @@
+/* global process */
 import { createMDX } from 'fumadocs-mdx/next';
 
 import v1Redirects from './v1-redirects.json' with { type: 'json' };
@@ -30,6 +31,10 @@ const config = {
         permanent: true,
       },
       ...toV1,
+      // Test pages only exist for Playwright and previews.
+      ...(process.env.VERCEL_ENV === 'production'
+        ? [{ source: '/tests/:path*', destination: '/', permanent: false }]
+        : []),
     ];
   },
   async rewrites() {

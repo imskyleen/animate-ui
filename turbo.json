@@ -16,7 +16,8 @@
         "dist/**"
       ],
       "env": [
-        "GITHUB_TOKEN"
+        "GITHUB_TOKEN",
+        "VERCEL_ENV"
       ]
     },
     "lint": {

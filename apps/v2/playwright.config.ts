@@ -4,6 +4,7 @@ const PORT = Number(process.env.TEST_PORT ?? 3300);
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: 'prod/**',
   outputDir: './tests/.results',
   fullyParallel: true,
   workers: 3,

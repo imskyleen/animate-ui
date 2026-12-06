@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/link';
 
 import { FooterCredit } from '@/components/layout/footer';
 

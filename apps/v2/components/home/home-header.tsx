@@ -5,7 +5,7 @@ import { GithubIcon, StarIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { cn } from 'cn';
 import { motion } from 'motion/react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { usePathname } from 'next/navigation';
 
 import { GitHubLink, ThemeToggle } from '@/components/layout/header';

@@ -5,7 +5,7 @@ import {
   HighlightItem,
 } from '@animate-ui/react/primitives/effects/highlight';
 import { cn } from 'cn';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useEffect } from 'react';
 
 import { getLibrary, LIBRARIES, type LibraryId } from '@/lib/libraries';

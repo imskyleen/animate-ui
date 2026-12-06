@@ -9,7 +9,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { cn } from 'cn';
 import { useTreeContext } from 'fumadocs-ui/contexts/tree';
 import type * as PageTree from 'fumadocs-core/page-tree';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
 

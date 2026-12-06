@@ -11,7 +11,7 @@ import {
 import { HugeiconsIcon } from '@hugeicons/react';
 import { cn } from 'cn';
 import { useReducedMotion } from 'motion/react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { getLibrary, LIBRARIES, type LibraryId } from '@/lib/libraries';

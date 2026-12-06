@@ -219,7 +219,10 @@ test('the switch stays in view while the sidebar list scrolls', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/docs/vue/primitives/reka-ui/accordion');
+  // Hydrated first: the sidebar then scrolls its active link into view.
+  await page.goto('/docs/vue/primitives/reka-ui/accordion', {
+    waitUntil: 'networkidle',
+  });
   const list = page.getByRole('tablist', { name: 'Framework' });
   const before = (await list.boundingBox())!;
   await page

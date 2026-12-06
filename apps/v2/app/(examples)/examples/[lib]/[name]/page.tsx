@@ -8,6 +8,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Rendered on its first visit, then served as a static page.
+export const revalidate = false;
+export function generateStaticParams() {
+  return [];
+}
+
 export default async function ExamplePage({
   params,
 }: PageProps<'/examples/[lib]/[name]'>) {

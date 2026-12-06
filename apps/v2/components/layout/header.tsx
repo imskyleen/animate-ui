@@ -15,7 +15,7 @@ import { cn } from 'cn';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import { useTheme } from 'next-themes';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { usePathname } from 'next/navigation';
 import { useSyncExternalStore, type ComponentProps } from 'react';
 
