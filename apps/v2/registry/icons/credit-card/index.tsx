@@ -42,7 +42,12 @@ function IconComponent({ size, ...props }: CreditCardProps) {
       strokeLinejoin="round"
       {...props}
     >
-      <motion.g variants={variants.card} initial="initial" animate={controls}>
+      <motion.g
+        variants={variants.card}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        initial="initial"
+        animate={controls}
+      >
         <rect width={20} height={14} x={2} y={5} rx={2} />
         <line x1={2} x2={22} y1={10} y2={10} />
         <path d="M6 14h2" />

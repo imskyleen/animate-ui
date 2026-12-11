@@ -44,6 +44,7 @@ defineOptions({ name: 'CreditCard', inheritAttrs: false })
     >
       <motion.g
         :variants="variants.card"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       >

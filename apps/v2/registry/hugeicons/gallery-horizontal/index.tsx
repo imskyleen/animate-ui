@@ -147,6 +147,7 @@ function IconComponent({ size, ...props }: GalleryHorizontalProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
         variants={variants.path1}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />
@@ -163,6 +164,7 @@ function IconComponent({ size, ...props }: GalleryHorizontalProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
         variants={variants.path2}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />

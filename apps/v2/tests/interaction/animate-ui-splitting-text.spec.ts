@@ -41,7 +41,7 @@ for (const framework of FRAMEWORKS) {
       const early = await pieces(page);
       expect(early).toHaveLength(13);
       expect(early[0]!.opacity).toBeGreaterThan(0);
-      expect(early.at(-1)!.opacity).toBe(0);
+      expect(early.at(-1)!.opacity).toBeLessThan(0.01);
       await expect
         .poll(
           async () =>

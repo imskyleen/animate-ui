@@ -8,6 +8,7 @@ const popperAnimation: Variants = {
   initial: {
     opacity: 1,
     pathLength: 1,
+    pathSpacing: 1,
     pathOffset: 0,
     scale: 1,
     x: 0,
@@ -17,6 +18,7 @@ const popperAnimation: Variants = {
     opacity: [0, 0, 0, 1, 1],
     scale: [0.3, 0.8, 1, 1.1, 1],
     pathLength: [0, 0.5, 1],
+    pathSpacing: 1,
     pathOffset: [1, 0.5, 0],
     x: [-5, 0],
     y: [5, 0],

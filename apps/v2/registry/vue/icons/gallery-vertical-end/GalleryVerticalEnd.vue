@@ -145,12 +145,14 @@ defineOptions({ name: 'GalleryVerticalEnd', inheritAttrs: false })
       <motion.path
         d="M7 2h10"
         :variants="variants.path1"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       />
       <motion.path
         d="M5 6h14"
         :variants="variants.path2"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       />

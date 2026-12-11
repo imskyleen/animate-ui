@@ -95,7 +95,12 @@ function IconComponent({ size, ...props }: PinProps) {
       strokeLinejoin="round"
       {...props}
     >
-      <motion.g variants={variants.group} initial="initial" animate={controls}>
+      <motion.g
+        variants={variants.group}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        initial="initial"
+        animate={controls}
+      >
         <motion.line
           x1={12}
           y1={17.1}

@@ -14,6 +14,7 @@ import {
   type MotionValue,
   type Transition,
   type HTMLMotionProps,
+  type MotionProps,
 } from 'motion/react';
 import {
   useFloating,
@@ -564,11 +565,12 @@ const [FloatingProvider, useFloatingContext] =
 const MotionTooltipArrow = motion.create(FloatingArrow);
 
 type TooltipArrowProps = Omit<
-  React.ComponentProps<typeof MotionTooltipArrow>,
-  'context'
-> & {
-  withTransition?: boolean;
-};
+  React.ComponentProps<typeof FloatingArrow>,
+  'context' | keyof MotionProps
+> &
+  MotionProps & {
+    withTransition?: boolean;
+  };
 
 function TooltipArrowImpl({
   ref,

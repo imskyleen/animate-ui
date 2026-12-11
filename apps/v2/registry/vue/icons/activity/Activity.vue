@@ -10,11 +10,13 @@ export const animations = {
       initial: {
         opacity: 1,
         pathLength: 1,
+        pathSpacing: 1,
         pathOffset: 0,
       },
       animate: {
         opacity: [0, 1],
         pathLength: [0, 1],
+        pathSpacing: 1,
         pathOffset: [1, 0],
         transition: {
           duration: 0.8,
@@ -29,11 +31,13 @@ export const animations = {
       initial: {
         opacity: 1,
         pathLength: 1,
+        pathSpacing: 1,
         pathOffset: 0,
       },
       animate: {
         opacity: [0, 1, 1, 1],
         pathLength: [0, 1, 0, 1],
+        pathSpacing: 1,
         pathOffset: [1, 0, 0.01, 0],
         transition: {
           duration: 2.5,
@@ -48,11 +52,13 @@ export const animations = {
       initial: {
         opacity: 1,
         pathLength: 1,
+        pathSpacing: 1,
         pathOffset: 0,
       },
       animate: {
         opacity: [0, 1, 1, 1, 1],
         pathLength: [0, 1, 0, 1, 0],
+        pathSpacing: 1,
         pathOffset: [1, 0, 0.01, 0, 0.999],
         transition: {
           duration: 3,

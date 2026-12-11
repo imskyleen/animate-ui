@@ -147,6 +147,7 @@ defineOptions({ name: 'GalleryHorizontal', inheritAttrs: false })
         stroke-linecap="round"
         stroke-linejoin="round"
         :variants="variants.path1"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       />
@@ -163,6 +164,7 @@ defineOptions({ name: 'GalleryHorizontal', inheritAttrs: false })
         stroke-linecap="round"
         stroke-linejoin="round"
         :variants="variants.path2"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       />

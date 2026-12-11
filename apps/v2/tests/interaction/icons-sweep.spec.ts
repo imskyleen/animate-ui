@@ -34,20 +34,30 @@ const snapshot = (page: Page) =>
       result[host.dataset.icon!] = [svg, ...svg.querySelectorAll('*')]
         .map((el) => {
           const cs = getComputedStyle(el);
-          const drawn =
-            cs.strokeDasharray === '1px, 1px' &&
+          // Motion 15 gaps a path by 1 - pathLength (14 by 1) and leaves
+          // a zero offset unwritten: from offset 0, any gap reaching the
+          // path's end draws the same.
+          const [dash, gap] = cs.strokeDasharray.split(',').map(parseFloat);
+          const fromStart =
+            gap !== undefined &&
+            dash! + gap >= 0.999 &&
             parseFloat(cs.strokeDashoffset) === 0;
+          const drawn = fromStart && dash === 1;
           const filled = cs.fill !== 'none' && cs.fill !== 'rgba(0, 0, 0, 0)';
           return round(
             [
               el.tagName,
               cs.transform,
               cs.opacity,
-              drawn ? 'none' : cs.strokeDasharray,
-              drawn ? '0px' : cs.strokeDashoffset,
+              drawn
+                ? 'none'
+                : fromStart
+                  ? `${dash}px, 1px`
+                  : cs.strokeDasharray,
+              fromStart ? '0px' : cs.strokeDashoffset,
               filled ? cs.fillOpacity : '',
               ...ATTRIBUTES.map((name) =>
-                drawn && name.startsWith('stroke-dash')
+                fromStart && name.startsWith('stroke-dash')
                   ? null
                   : el.getAttribute(name),
               ),
@@ -61,6 +71,10 @@ const snapshot = (page: Page) =>
 
 const SWEEPS = [
   { name: 'react', path: '/tests/fixtures/icons-sweep' },
+  {
+    name: 'react hugeicons',
+    path: '/tests/fixtures/icons-sweep?lib=hugeicons',
+  },
   { name: 'vue', path: '/tests/vue-demos/fixtures/icons-sweep' },
   {
     name: 'vue hugeicons',
@@ -119,3 +133,58 @@ test('the Vue icons rest exactly like the React ones', async ({ page }) => {
     Object.keys(react).filter((name) => vue[name] !== react[name]),
   ).toEqual([]);
 });
+
+for (const sweep of SWEEPS.filter((s) => s.name.startsWith('react')))
+  test(`${sweep.name}: no moving part of an icon turns or scales about the corner of the SVG`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await open(page, sweep.path);
+    await page.getByRole('button', { name: 'Play' }).click();
+    const cornered = new Set<string>();
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(100);
+      // Motion 15 leaves a raw `transform` string about the SVG's corner.
+      for (const name of await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('[data-icon]')]
+          .filter((host) =>
+            [...host.querySelectorAll<SVGElement>('svg *')].some(
+              (el) =>
+                !['', 'none'].includes(el.style.transform) &&
+                getComputedStyle(el).transformBox === 'view-box' &&
+                getComputedStyle(el).transformOrigin === '0px 0px',
+            ),
+          )
+          .map((host) => host.dataset.icon!),
+      ))
+        cornered.add(name);
+    }
+    expect([...cornered]).toEqual([]);
+  });
+
+for (const sweep of SWEEPS.filter((s) => s.name.startsWith('react')))
+  test(`${sweep.name}: a path drawn along its length never wraps around to its start`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await open(page, sweep.path);
+    await page.getByRole('button', { name: 'Play' }).click();
+    const wrapped = new Set<string>();
+    for (let i = 0; i < 8; i++) {
+      await page.waitForTimeout(60);
+      // Motion 15 gaps an offset path by 1 - pathLength, so its dash repeats.
+      for (const name of await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('[data-icon]')]
+          .filter((host) =>
+            [...host.querySelectorAll('svg *')].some((el) => {
+              const cs = getComputedStyle(el);
+              const gap = parseFloat(cs.strokeDasharray.split(',')[1] ?? '');
+              return parseFloat(cs.strokeDashoffset) !== 0 && gap < 0.999;
+            }),
+          )
+          .map((host) => host.dataset.icon!),
+      ))
+        wrapped.add(name);
+    }
+    expect([...wrapped]).toEqual([]);
+  });

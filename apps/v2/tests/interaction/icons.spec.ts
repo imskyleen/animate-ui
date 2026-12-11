@@ -216,7 +216,8 @@ for (const framework of ICON_FRAMEWORKS) {
       });
       expect(dashes.length).toBeGreaterThanOrEqual(12);
       for (const [attribute, computed] of dashes) {
-        expect(attribute).toBe('1 1');
+        // Motion 14 leaves a 1px gap that our rule closes, Motion 15 writes none.
+        expect(['1 1', '1 0']).toContain(attribute);
         expect(computed).toBe('1px, 0px');
       }
     });

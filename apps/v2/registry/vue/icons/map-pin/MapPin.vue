@@ -85,6 +85,7 @@ defineOptions({ name: 'MapPin', inheritAttrs: false })
     >
       <motion.g
         :variants="variants.group"
+        :style="{ transformBox: 'fill-box', transformOrigin: 'center' }"
         initial="initial"
         :animate="controls"
       >

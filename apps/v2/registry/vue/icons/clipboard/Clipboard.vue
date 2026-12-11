@@ -31,12 +31,14 @@ export const animations = {
     path2: {
       initial: {
         pathLength: 0,
+        pathSpacing: 1,
         pathOffset: 0,
         opacity: 0,
         scale: 0,
       },
       animate: {
         pathLength: [0, 1, 1, 1],
+        pathSpacing: 1,
         pathOffset: [0, 0, 0, 1],
         opacity: [0, 1, 1, 0],
         scale: [1.1, 1, 1, 1],

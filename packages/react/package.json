@@ -1,6 +1,6 @@
 {
   "name": "@animate-ui/react",
-  "version": "2.4.6",
+  "version": "2.5.0",
   "type": "module",
   "sideEffects": false,
   "devDependencies": {
@@ -62,7 +62,7 @@
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
-    "motion": "^14.0.0",
+    "motion": "^14.0.0 || ^15.0.0",
     "radix-ui": "^1.6.0",
     "react": "^19.0.0",
     "react-aria-components": "^1.21.0",

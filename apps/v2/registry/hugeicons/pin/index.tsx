@@ -80,7 +80,12 @@ function IconComponent({ size, ...props }: PinProps) {
       strokeWidth={2}
       {...props}
     >
-      <motion.g variants={variants.group} initial="initial" animate={controls}>
+      <motion.g
+        variants={variants.group}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        initial="initial"
+        animate={controls}
+      >
         <motion.path
           d="M3 21L8 16"
           strokeLinecap="round"

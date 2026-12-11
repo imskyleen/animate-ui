@@ -3,7 +3,8 @@
 import * as React from 'react';
 import type { IconProps } from '@animate-ui/react/icons';
 
-import { ICONS, iconComponent } from '@/registry/icons';
+import * as lucide from '@/registry/icons';
+import * as hugeicons from '@/registry/hugeicons';
 
 type Entry = {
   name: string;
@@ -16,12 +17,16 @@ export default function IconsSweepFixture() {
   const [play, setPlay] = React.useState(false);
 
   React.useEffect(() => {
+    const lib =
+      new URLSearchParams(location.search).get('lib') === 'hugeicons'
+        ? hugeicons
+        : lucide;
     void Promise.all(
-      ICONS.map(async (entry) => {
+      lib.ICONS.map(async (entry) => {
         const mod = await entry.load();
         return {
           name: entry.name,
-          Icon: iconComponent(mod, entry.name)!,
+          Icon: lib.iconComponent(mod, entry.name)!,
           animations: Object.keys(mod.animations),
         };
       }),

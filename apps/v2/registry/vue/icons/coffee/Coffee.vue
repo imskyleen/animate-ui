@@ -7,9 +7,17 @@ export type CoffeeProps = IconProps<keyof typeof animations>;
 export const animations = {
   default: {
     steam1: {
-      initial: { pathLength: 1, pathOffset: 0, x: 0, y: 0, opacity: 1 },
+      initial: {
+        pathLength: 1,
+        pathSpacing: 1,
+        pathOffset: 0,
+        x: 0,
+        y: 0,
+        opacity: 1,
+      },
       animate: {
         pathLength: [1, 0.01, 0.01, 1],
+        pathSpacing: 1,
         pathOffset: [0, 0, 0.99, 0],
         y: [0, -1, 0, 0],
         x: [0, 0.3, -0.3, 0],
@@ -23,9 +31,17 @@ export const animations = {
       },
     },
     steam2: {
-      initial: { pathLength: 1, pathOffset: 0, x: 0, y: 0, opacity: 1 },
+      initial: {
+        pathLength: 1,
+        pathSpacing: 1,
+        pathOffset: 0,
+        x: 0,
+        y: 0,
+        opacity: 1,
+      },
       animate: {
         pathLength: [1, 0.01, 0.01, 1],
+        pathSpacing: 1,
         pathOffset: [0, 0, 0.99, 0],
         y: [0, -1, 0, 0],
         x: [0, 0.3, -0.3, 0],
@@ -40,9 +56,17 @@ export const animations = {
       },
     },
     steam3: {
-      initial: { pathLength: 1, pathOffset: 0, x: 0, y: 0, opacity: 1 },
+      initial: {
+        pathLength: 1,
+        pathSpacing: 1,
+        pathOffset: 0,
+        x: 0,
+        y: 0,
+        opacity: 1,
+      },
       animate: {
         pathLength: [1, 0.01, 0.01, 1],
+        pathSpacing: 1,
         pathOffset: [0, 0, 0.99, 0],
         y: [0, -1, 0, 0],
         x: [0, 0.3, -0.3, 0],
