@@ -8,9 +8,10 @@ export const animations = {
   default: {
     rect: {},
     path1: {
-      initial: { pathLength: 1, opacity: 1, pathOffset: 0 },
+      initial: { pathLength: 1, opacity: 1, pathSpacing: 1, pathOffset: 0 },
       animate: {
         pathLength: [0.05, 1],
+        pathSpacing: 1,
         pathOffset: [1, 0],
         opacity: [0, 1],
         transition: {

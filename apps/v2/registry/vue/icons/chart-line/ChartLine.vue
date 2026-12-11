@@ -8,10 +8,11 @@ export const animations = {
   default: {
     path1: {},
     path2: {
-      initial: { opacity: 1, pathLength: 1, pathOffset: 0 },
+      initial: { opacity: 1, pathLength: 1, pathSpacing: 1, pathOffset: 0 },
       animate: {
         opacity: [0, 1],
         pathLength: [0, 1],
+        pathSpacing: 1,
         pathOffset: [1, 0],
         transition: {
           duration: 0.8,
@@ -24,10 +25,11 @@ export const animations = {
   'default-loop': {
     path1: {},
     path2: {
-      initial: { opacity: 1, pathLength: 1, pathOffset: 0 },
+      initial: { opacity: 1, pathLength: 1, pathSpacing: 1, pathOffset: 0 },
       animate: {
         opacity: [1, 0, 1],
         pathLength: [1, 0, 1],
+        pathSpacing: 1,
         pathOffset: [0, 1, 0],
         transition: {
           duration: 1.6,
