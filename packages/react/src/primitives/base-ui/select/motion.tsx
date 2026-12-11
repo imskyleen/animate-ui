@@ -102,6 +102,22 @@ function useRootMotion<
   return [internalRef, context, handleOpenChange] as const;
 }
 
+// Closed before it was ever shown, no exit plays to unmount it.
+function UnmountUnseen({
+  open,
+  shownRef,
+  unmount,
+}: {
+  open: boolean;
+  shownRef: React.RefObject<boolean>;
+  unmount: (() => void) | undefined;
+}) {
+  React.useEffect(() => {
+    if (!open && !shownRef.current) unmount?.();
+  }, [open, shownRef, unmount]);
+  return null;
+}
+
 type PopupRenderProps = React.HTMLAttributes<HTMLElement> & {
   ref?: React.Ref<HTMLElement>;
 };
@@ -164,7 +180,7 @@ function usePopupRender(
             staggerRef.current = staggerFromClosed(node, stagger.current);
         }}
         onAnimationComplete={() => {
-          if (open || !shownRef.current) return;
+          if (open || state.open) return;
           shownRef.current = false;
           root?.unmount();
         }}
@@ -174,6 +190,11 @@ function usePopupRender(
           isolation: 'isolate',
         }}
       >
+        <UnmountUnseen
+          open={state.open}
+          shownRef={shownRef}
+          unmount={root?.unmount}
+        />
         <IndicatorGroupContext value={group}>
           <CheckRegistryContext value={root?.registerCheck ?? null}>
             <HighlightScope open={state.open}>{children}</HighlightScope>

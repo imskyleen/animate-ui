@@ -142,6 +142,35 @@ test.describe('base-ui combobox demo', () => {
     await expectEscapeWithoutHold(page, POPUP);
   });
 
+  // Bug: closed before its first frame painted, the list stayed on screen.
+  test('closed before it has painted, the list goes away', async ({ page }) => {
+    await load(page, DEMO);
+    const input = page.getByRole('combobox', { name: NAME });
+    await input.focus();
+    await input.evaluate(async (el) => {
+      // Frames are held so the list closes before its first one.
+      const held: FrameRequestCallback[] = [];
+      const raf = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => held.push(callback);
+      const press = (key: string) =>
+        el.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      press('ArrowDown');
+      await new Promise((resolve) => setTimeout(resolve));
+      press('Escape');
+      await new Promise((resolve) => setTimeout(resolve));
+      window.requestAnimationFrame = raf;
+      for (const callback of held) raf(callback);
+    });
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator(POPUP)).toBeHidden({ timeout: 600 });
+  });
+
   test('keyboard: arrows move the highlight, Enter picks', async ({ page }) => {
     await load(page, DEMO);
     const input = page.getByRole('combobox', { name: NAME });
