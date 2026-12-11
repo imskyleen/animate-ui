@@ -257,6 +257,8 @@ test.describe('menus stagger their rows as they open', () => {
     test(`${demo}: the box is there at once, its rows come in`, async ({ page }) => {
       await page.goto(demo, { waitUntil: 'networkidle' });
       await page.locator(trigger).first().click();
+      // Base UI opens a frame after the press: Escape waits for it.
+      await page.locator(box).waitFor();
       await page.keyboard.press('Escape');
       await page.waitForTimeout(800);
       const frames = page.evaluate(async (box) => {

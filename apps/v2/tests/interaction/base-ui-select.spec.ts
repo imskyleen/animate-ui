@@ -119,6 +119,33 @@ test.describe('base-ui select demo, its popup below the trigger', () => {
     await expect(trigger(page)).toHaveText('Grapes');
   });
 
+  // Bug: closed before its first frame painted, the list stayed on screen.
+  test('closed before it has painted, the list goes away', async ({ page }) => {
+    await trigger(page).focus();
+    await trigger(page).evaluate(async (el) => {
+      // Frames are held so the list closes before its first one.
+      const held: FrameRequestCallback[] = [];
+      const raf = window.requestAnimationFrame;
+      window.requestAnimationFrame = (callback) => held.push(callback);
+      const press = (key: string) =>
+        el.dispatchEvent(
+          new KeyboardEvent('keydown', {
+            key,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      press('ArrowDown');
+      await new Promise((resolve) => setTimeout(resolve));
+      press('Escape');
+      await new Promise((resolve) => setTimeout(resolve));
+      window.requestAnimationFrame = raf;
+      for (const callback of held) raf(callback);
+    });
+    await expect(trigger(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator(POPUP)).toBeHidden({ timeout: 600 });
+  });
+
   test('reopening mid-exit retargets instead of restarting', async ({
     page,
   }) => {
