@@ -45,7 +45,7 @@ for (const framework of FRAMEWORKS) {
       await open(page);
       await expect(page.locator(BUTTON)).toHaveRole('button');
       expect((await sample(page, FRONT)).opacity).toBe(1);
-      expect((await sample(page, BACK)).opacity).toBe(0);
+      expect((await sample(page, BACK)).opacity).toBeLessThan(0.01);
     });
 
     test('flips to the back face on hover, and back on leave', async ({

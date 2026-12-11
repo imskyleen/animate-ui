@@ -15,7 +15,7 @@ import {
   useTempoTransition,
 } from '../utils/motion';
 import { layoutScale } from './layout-scale';
-import { staggerLeft } from './stagger';
+import { STAGGER_EVENT, staggerLeft } from './stagger';
 
 const HIGHLIGHT_TRANSITION = motionTokens.spring.highlight;
 const FADE_TRANSITION = motionTokens.transition.color;
@@ -856,8 +856,8 @@ function SurfaceCopy({
       };
     }
 
-    // An item still coming in with its list's stagger: its highlight shows once it has landed.
-    const landing = staggerLeft(element.parentElement);
+    const row = element.parentElement;
+    let show: (() => void) | null = null;
     if (fadeOut) {
       const { duration, easing } = toCssTiming(transitionsRef.current.fade);
       const fading = element.animate(
@@ -873,18 +873,27 @@ function SurfaceCopy({
       animations.push(
         element.animate([{ opacity: 0 }, { opacity: 1 }], timing),
       );
-    } else if (start.opacity < 1 || landing > 0) {
-      const { duration, easing } = toCssTiming(
-        start.fresh || landing > 0
-          ? transitionsRef.current.fade
-          : transitionsRef.current.resume,
-      );
-      animations.push(
-        element.animate(
+    } else {
+      // An item still coming in with its list's stagger: its highlight shows once it has landed.
+      let shown: Animation | null = null;
+      show = () => {
+        const landing = staggerLeft(row);
+        if (!shown && start.opacity === 1 && landing === 0) return;
+        const { duration, easing } = toCssTiming(
+          start.fresh || landing > 0
+            ? transitionsRef.current.fade
+            : transitionsRef.current.resume,
+        );
+        shown?.cancel();
+        shown = element.animate(
           [{ opacity: landing > 0 ? 0 : start.opacity }, { opacity: 1 }],
           { duration, easing, delay: landing, fill: 'backwards' },
-        ),
-      );
+        );
+        animations.push(shown);
+      };
+      show();
+      // A list that staggers once it has painted does so after this mounts.
+      row?.addEventListener(STAGGER_EVENT, show);
     }
 
     const color = getComputedStyle(element).backgroundColor;
@@ -900,6 +909,7 @@ function SurfaceCopy({
 
     const unregister = register({ id, element, item, glide: running });
     return () => {
+      if (show) row?.removeEventListener(STAGGER_EVENT, show);
       const opacity = element.isConnected
         ? Number(getComputedStyle(element).opacity)
         : 0;

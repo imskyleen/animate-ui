@@ -145,12 +145,14 @@ function IconComponent({ size, ...props }: GalleryHorizontalEndProps) {
       <motion.path
         d="M2 7v10"
         variants={variants.path1}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />
       <motion.path
         d="M6 5v14"
         variants={variants.path2}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />

@@ -147,6 +147,7 @@ function IconComponent({ size, ...props }: GalleryVerticalProps) {
       <motion.path
         d="M3 2h18"
         variants={variants.path1}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />
@@ -163,6 +164,7 @@ function IconComponent({ size, ...props }: GalleryVerticalProps) {
       <motion.path
         d="M3 22h18"
         variants={variants.path2}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
         initial="initial"
         animate={controls}
       />

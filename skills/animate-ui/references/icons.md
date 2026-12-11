@@ -112,7 +112,7 @@ export {
 - Write timings at speed 1: `getVariants` scales durations, delays and springs by `speed` and `tempo`. Under reduced motion the icon stays at rest; nothing to add.
 - No comments in the file. Keep `'use client'`: it's harmless outside Next.js.
 - `group` on the `<motion.svg>` moves the whole box and turns around the svg's center; on a `<motion.g>` it moves only the pieces inside, around their own box. Use a `motion.g` when the pivot belongs to the drawing or some pieces must stay still.
-- Motion gives each SVG piece `transform-box: fill-box`: a `transformOrigin` on a piece is measured from that piece's own box, and a move (`x`, `y`) on a piece or a `motion.g` is in grid units.
+- Motion gives each SVG piece `transform-box: fill-box`: a `transformOrigin` on a piece is measured from that piece's own box, and a move (`x`, `y`) on a piece or a `motion.g` is in grid units. A raw `transform` string (`'rotate3d(0, 1, 0, 360deg)'`) is the exception: Motion 15 leaves it about the svg's corner, so give that piece `style={{ transformBox: 'fill-box', transformOrigin: 'center' }}`.
 
 ## From another library
 
@@ -191,7 +191,7 @@ The principles every registry icon follows:
 - **Inside the grid.** Every frame of every piece and `motion.g` stays inside the viewBox, half the stroke width included (a `group` on the `<motion.svg>` turns the whole box instead; nothing gets cut): an icon that would cross the edge moves less or shrinks a little while it moves (an hourglass turns 180° through `scale: [1, 0.75, 0.75, 1]`). A flight out, as an object's default (send) or as the `out` alternate, is the exception: `x: [0, '150%', '-150%', 0]` with `times: [0, 0.5, 0.5, 1]` leaves and comes back from the other side.
 - **The right pivot.** Set `transformOrigin` on what swings or turns, from the piece's own box: `top center` for a bell, `bottom left` or `50% 100%` for what sways from its base (a flame, a droplet), `50% 0%` for a canopy, the lens' center for a magnifier's zoom. For a pivot fixed in the icon (a clock's center, a hinge), `style={{ transformBox: 'view-box' }}` with the origin in grid units (`'12px 12px'`).
 - **Timing.** 0.6s for most gestures, 0.3s for a state, 0.2s for a blink, 0.4 to 0.8s for draws, 1 to 1.8s for oscillations and loaders. `easeInOut` almost everywhere; `easeOut` for what appears or grows; `linear` only for continuous spins. A spring (`{ type: 'spring', stiffness: 150, damping: 25 }`, 200/20 for a menu turning into a cross) where a piece should settle.
-- **Drawing.** A check, a slash or an arrow's shaft draws with `pathLength: [0, 1]` and `opacity: [0, 1]` in 0.4 to 0.6s; repeated rays draw one after the other, 0.15s apart.
+- **Drawing.** A check, a slash or an arrow's shaft draws with `pathLength: [0, 1]` and `opacity: [0, 1]` in 0.4 to 0.6s; repeated rays draw one after the other, 0.15s apart. A line that travels along itself (`pathOffset`) sets `pathSpacing: 1` next to it: Motion 15's default gap repeats the dash at the line's start.
 - **Waves pulse.** Wifi, sound or signal waves pulse by default (`opacity: [1, 0.25, 1]`, `scale: [1, 0.85, 1]`, 0.5s, 0.15s apart), never fully gone; a `blink` alternate takes them out and back.
 - **Clocks.** The minute hand goes round once, the hour hand steps forward and back (`[0, 20, 0]`), both around the clock's center.
 - **Loops.** A loader spins `repeat: Infinity` linear in 1s, or fades its segments with negative delays (`-(k * duration) / count`) so it's already running when it mounts.

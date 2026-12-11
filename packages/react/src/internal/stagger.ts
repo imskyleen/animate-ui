@@ -22,6 +22,8 @@ const SHIFT = 8;
 const ARRIVE = { duration: 0.1, ease: motionTokens.ease.out };
 const CALM = 10;
 const STAGGER_ID = 'animate-ui-stagger';
+/** Fired on each row as it starts staggering in. */
+const STAGGER_EVENT = 'animate-ui-stagger';
 
 type StaggerTiming = { duration: number; easing: string; step: number };
 
@@ -48,7 +50,7 @@ function animateRows(rows: HTMLElement[], timing: StaggerTiming) {
     rows.length > CALM
       ? timing.step * Math.sqrt(CALM / rows.length)
       : timing.step;
-  return rows.map((row, index) =>
+  const animations = rows.map((row, index) =>
     row.animate(
       [
         {
@@ -68,6 +70,8 @@ function animateRows(rows: HTMLElement[], timing: StaggerTiming) {
       },
     ),
   );
+  for (const row of rows) row.dispatchEvent(new Event(STAGGER_EVENT));
+  return animations;
 }
 
 /** How long until `row` lands from its stagger (0 when it isn't staggering). */
@@ -246,6 +250,7 @@ function usePainted() {
 }
 
 export {
+  STAGGER_EVENT,
   quickSubmenuPanel,
   staggerFromClosed,
   useStaggeredEnter,

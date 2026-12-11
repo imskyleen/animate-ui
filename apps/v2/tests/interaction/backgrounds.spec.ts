@@ -413,6 +413,24 @@ for (const fw of BACKGROUND_FRAMEWORKS) {
             }),
         );
         await show(section);
+        // The loop starts once the background is seen in view, which the
+        // virtual clock doesn't wait for.
+        const reduced = await page.evaluate(
+          () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+        );
+        if (!reduced) {
+          const pixels = () =>
+            section
+              .locator('canvas')
+              .evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+          await expect
+            .poll(async () => {
+              const before = await pixels();
+              await step(page, 100);
+              return (await pixels()) !== before;
+            })
+            .toBe(true);
+        }
         await step(page, 1500);
         return section;
       };

@@ -83,7 +83,12 @@ function IconComponent({ size, ...props }: MapPinProps) {
       strokeLinejoin="round"
       {...props}
     >
-      <motion.g variants={variants.group} initial="initial" animate={controls}>
+      <motion.g
+        variants={variants.group}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        initial="initial"
+        animate={controls}
+      >
         <motion.circle
           cx={12}
           cy={10}

@@ -68,7 +68,12 @@ function IconComponent({ size, ...props }: Location01Props) {
       strokeWidth={2}
       {...props}
     >
-      <motion.g variants={variants.group} initial="initial" animate={controls}>
+      <motion.g
+        variants={variants.group}
+        style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+        initial="initial"
+        animate={controls}
+      >
         <motion.path
           d="M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z"
           variants={variants.path1}
