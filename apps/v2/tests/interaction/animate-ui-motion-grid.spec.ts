@@ -46,6 +46,15 @@ for (const framework of FRAMEWORKS) {
       expect(await pattern(page)).toBe(frozen);
     });
 
+    test('holds its frame under reduced motion', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await open(page);
+      await page.waitForTimeout(200);
+      const held = await pattern(page);
+      await page.waitForTimeout(700);
+      expect(await pattern(page)).toBe(held);
+    });
+
     test('pauses off screen', async ({ page }) => {
       await page.setViewportSize({ width: 800, height: 400 });
       await open(page);
