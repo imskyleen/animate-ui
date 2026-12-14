@@ -4,6 +4,7 @@ import * as React from 'react';
 import { motion, useInView, type HTMLMotionProps } from 'motion/react';
 
 import { getStrictContext } from '../../utils/strict-context';
+import { useShouldReduceMotion } from '../../utils/motion';
 import { usePageVisible } from '../../utils/use-page-visible';
 import { Slot, type WithAsChild } from '../slot';
 
@@ -52,7 +53,8 @@ const MotionGrid = ({
 
   const inView = useInView(localRef);
   const pageVisible = usePageVisible();
-  const playing = animate && inView && pageVisible;
+  const reduceMotion = useShouldReduceMotion();
+  const playing = animate && inView && pageVisible && !reduceMotion;
 
   React.useEffect(() => {
     if (!playing || frames.length === 0) return;

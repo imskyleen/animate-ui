@@ -13,6 +13,7 @@ import {
 } from 'vue';
 import { motion, useInView } from 'motion-v';
 
+import { useShouldReduceMotion } from '../../utils/motion';
 import { usePageVisible } from '../../utils/use-page-visible';
 import { Slot } from '../slot';
 
@@ -71,8 +72,13 @@ const MotionGrid = defineComponent({
     const element = ref<HTMLElement | null>(null);
     const inView = useInView(element);
     const pageVisible = usePageVisible();
+    const reduceMotion = useShouldReduceMotion();
     const playing = computed(
-      () => props.animate && inView.value && pageVisible.value,
+      () =>
+        props.animate &&
+        inView.value &&
+        pageVisible.value &&
+        !reduceMotion.value,
     );
 
     watchEffect((onCleanup) => {
